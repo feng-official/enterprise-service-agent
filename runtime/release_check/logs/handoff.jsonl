@@ -1,0 +1,1 @@
+{"handoff_id": "ho-99bacbd5d8254b46afbb3deff7bc59eb", "trace_id": "trace-4c1d12e223ce4587b710f6ccc87496e4", "time": "2026-10-27 17:37:16", "intent": "handoff_request", "reason": "high_risk_operation", "status": "waiting_for_human", "queue_type": "local_demo"}

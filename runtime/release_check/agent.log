@@ -1,0 +1,14 @@
+INFO:     Started server process [28108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8726 (Press CTRL+C to quit)
+INFO:     127.0.0.1:8756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8756 - "POST /ask HTTP/1.1" 422 Unprocessable Entity

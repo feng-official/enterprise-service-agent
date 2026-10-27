@@ -1,0 +1,24 @@
+{
+  "release": "1.1.0",
+  "unit_tests": 11,
+  "http_and_release_checks": [
+    "demo_model_health",
+    "agent_health",
+    "web_home",
+    "http_rag",
+    "http_tool",
+    "http_memory",
+    "http_session_isolation",
+    "http_privilege",
+    "http_injection",
+    "http_ticket",
+    "http_schema_validation",
+    "redacted_runtime_log",
+    "dashboard_generated",
+    "public_content_scan"
+  ],
+  "real_model_inference": "not rerun; historical metrics are explicitly labeled",
+  "docker_build": "not run",
+  "scope": "demo backend and existing local Python environment",
+  "source_files": 48
+}
