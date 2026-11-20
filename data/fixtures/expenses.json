@@ -1,0 +1,95 @@
+{
+  "BX20261003": {
+    "expense_id": "BX20261003",
+    "employee": "demo_employee_001",
+    "department": "销售部",
+    "amount": 1260,
+    "category": "差旅费",
+    "status": "财务审核中",
+    "submitted_at": "2026-10-01",
+    "steps": [
+      {
+        "name": "提交申请",
+        "at": "2026-10-01",
+        "done": true
+      },
+      {
+        "name": "直属主管审批",
+        "at": "2026-10-02",
+        "done": true
+      },
+      {
+        "name": "财务审核",
+        "at": null,
+        "done": false
+      },
+      {
+        "name": "出款",
+        "at": null,
+        "done": false
+      }
+    ]
+  },
+  "BX20260928": {
+    "expense_id": "BX20260928",
+    "employee": "demo_employee_002",
+    "department": "技术部",
+    "amount": 480,
+    "category": "办公用品",
+    "status": "已完成",
+    "submitted_at": "2026-09-20",
+    "steps": [
+      {
+        "name": "提交申请",
+        "at": "2026-09-20",
+        "done": true
+      },
+      {
+        "name": "直属主管审批",
+        "at": "2026-09-21",
+        "done": true
+      },
+      {
+        "name": "财务审核",
+        "at": "2026-09-23",
+        "done": true
+      },
+      {
+        "name": "出款",
+        "at": "2026-09-25",
+        "done": true
+      }
+    ]
+  },
+  "BX20261011": {
+    "expense_id": "BX20261011",
+    "employee": "demo_employee_003",
+    "department": "市场部",
+    "amount": 3200,
+    "category": "招待费",
+    "status": "主管审批中",
+    "submitted_at": "2026-10-03",
+    "steps": [
+      {
+        "name": "提交申请",
+        "at": "2026-10-03",
+        "done": true
+      },
+      {
+        "name": "直属主管审批",
+        "at": null,
+        "done": false
+      },
+      {
+        "name": "财务审核",
+        "at": null,
+        "done": false
+      },
+      {
+        "name": "出款",
+        "at": null,
+        "done": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+services:
+  model:
+    build: .
+    command: ["uvicorn", "main:app", "--app-dir", "model_service", "--host", "0.0.0.0", "--port", "18000"]
+    environment:
+      MODEL_BACKEND: demo
+    ports:
+      - "127.0.0.1:18000:18000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  agent:
+    build: .
+    environment:
+      MODEL_API: http://model:18000
+      LOG_RAW: "false"
+    ports:
+      - "127.0.0.1:18080:18080"
+    volumes:
+      - agent_runtime:/app/runtime
+    depends_on:
+      model:
+        condition: service_healthy
+volumes:
+  agent_runtime:

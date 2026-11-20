@@ -1,0 +1,33 @@
+{
+  "scope": "历史真实模型版本，重构前固定30条测试；不是本次demo后端成绩",
+  "model": "Qwen2.5-0.5B-Instruct + LoRA v2",
+  "metrics": {
+    "cases": 30,
+    "task_success_rate": 0.8666666666666667,
+    "rag_routing_accuracy": 1.0,
+    "tool_accuracy": 0.8888888888888888,
+    "handoff_accuracy": 1.0,
+    "unsupported_rate": 0.0,
+    "average_latency_ms": 8921.473999999998,
+    "denominators": {
+      "task": 30,
+      "rag": 14,
+      "tool": 9,
+      "handoff": 5,
+      "unsupported": 8
+    },
+    "failed_cases": [
+      "M05",
+      "U01",
+      "U02",
+      "U03"
+    ],
+    "policy_note": "严格核对所有expected_handoff；U类测试集期望false与无依据转人工政策有冲突，保守接管仍计为期望不符，不篡改测试集。",
+    "routing_sources": {
+      "model": 0,
+      "rules_fallback": 22,
+      "rules_policy_override": 0,
+      "preflight_policy": 8
+    }
+  }
+}
