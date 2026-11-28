@@ -17,10 +17,19 @@ def _guess_type(text):
             return name
     return '其他 IT 问题'
 
-def create_it_ticket(query):
+def create_it_ticket(query, request_id=None):
     data = _load()
+    if request_id:
+        for item in data.values():
+            if item.get('request_id') == request_id:
+                return {
+                    'ticket_id': item['ticket_id'],
+                    'issue': item['issue'],
+                    'status': item['status'],
+                    'message': '已找到相同请求创建的模拟工单。',
+                }
     tid = 'IT-%d' % (max([int(k.split('-')[1]) for k in data if k.startswith('IT-')] + [1028]) + 1)
-    item = {'ticket_id': tid, 'issue': _guess_type(query or ''), 'status': '已创建', 'created_at': __import__('datetime').date.today().isoformat(), 'owner': 'IT 支持组'}
+    item = {'ticket_id': tid, 'issue': _guess_type(query or ''), 'status': '已创建', 'created_at': __import__('datetime').date.today().isoformat(), 'owner': 'IT 支持组', 'request_id': request_id}
     data[tid] = item
     __import__('pathlib').Path(DATA_PATH).parent.mkdir(parents=True, exist_ok=True)
     with open(DATA_PATH, 'w', encoding='utf-8') as f:

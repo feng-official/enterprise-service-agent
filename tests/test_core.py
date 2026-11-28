@@ -62,5 +62,77 @@ class CoreTests(unittest.TestCase):
             def chat(self,*a,**k):return '{"intent":"expense","tool_name":"approve_expense"}'
         self.agent.model=Bad()
         self.assertTrue(self.agent.handle('x','查询 BX20261003').handoff)
+    def test_it_ticket_idempotent(self):
+        import it_tools
 
+        old_path = it_tools.DATA_PATH
+        it_tools.DATA_PATH = str(
+            Path(self.tmp.name) / 'it_tickets.json'
+        )
+
+        try:
+            first = it_tools.create_it_ticket(
+                '我的 VPN 无法连接',
+                request_id='req-001'
+            )
+            second = it_tools.create_it_ticket(
+                '我的 VPN 无法连接',
+                request_id='req-001'
+            )
+
+            self.assertEqual(
+                first['ticket_id'],
+                second['ticket_id']
+            )
+
+            data = json.loads(
+                Path(it_tools.DATA_PATH).read_text(
+                    encoding='utf-8'
+                )
+            )
+            self.assertEqual(len(data), 1)
+        finally:
+            it_tools.DATA_PATH = old_path
+
+    def test_agent_passes_request_id_to_it_tool(self):
+        import it_tools
+
+        old_path = it_tools.DATA_PATH
+        it_tools.DATA_PATH = str(
+            Path(self.tmp.name) / 'agent_it_tickets.json'
+        )
+
+        try:
+            agent = Agent(
+                self.model,
+                Retriever(),
+                {'create_it_ticket': it_tools.create_it_ticket},
+                SessionMemory(),
+                None,
+            )
+            first = agent.handle(
+                'it-session',
+                '我的 VPN 无法连接，请提交IT工单',
+                request_id='req-002',
+            )
+            second = agent.handle(
+                'it-session',
+                '我的 VPN 无法连接，请提交IT工单',
+                request_id='req-002',
+            )
+
+            self.assertEqual(first.tool_used, 'create_it_ticket')
+            ticket_id = agent.entities['it-session']['last_it']['ticket_id']
+            self.assertIn(ticket_id, first.answer)
+            self.assertIn(ticket_id, second.answer)
+
+            data = json.loads(
+                Path(it_tools.DATA_PATH).read_text(
+                    encoding='utf-8'
+                )
+            )
+            self.assertEqual(len(data), 1)
+        finally:
+            it_tools.DATA_PATH = old_path
 if __name__=='__main__':unittest.main()
+

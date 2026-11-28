@@ -10,6 +10,7 @@ agent = build_agent()
 class AskRequest(BaseModel):
     session_id: str = Field(min_length=1, max_length=100)
     message: str = Field(min_length=1, max_length=3000)
+    request_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 @app.get('/health')
 def health():
@@ -21,4 +22,4 @@ def home():
 
 @app.post('/ask')
 def ask(req: AskRequest):
-    return agent.handle(req.session_id, req.message).model_dump()
+    return agent.handle(req.session_id, req.message, req.request_id).model_dump()

@@ -17,11 +17,11 @@ class Agent:
         self.max_steps = config.MAX_AGENT_STEPS
         self.last_trace = {}
 
-    def handle(self, session_id, query):
+    def handle(self, session_id, query, request_id=None):
         with self.lock:
-            return self._handle(session_id, normalize(query))
+            return self._handle(session_id, normalize(query), request_id)
 
-    def _handle(self, sid, q):
+    def _handle(self, sid, q, request_id=None):
         start = time.perf_counter()
         state = self.entities.setdefault(sid, {})
         history = self.memory.history(sid)
@@ -103,7 +103,10 @@ class Agent:
                 if not step():
                     return transfer('max_steps_exceeded')
                 try:
-                    result = self.tools[decision.tool_name](argument)
+                    if decision.tool_name == 'create_it_ticket':
+                        result = self.tools[decision.tool_name](argument, request_id=request_id)
+                    else:
+                        result = self.tools[decision.tool_name](argument)
                     t['tool_success'] = True
                     t['tool_results'] = [result]
                     break
