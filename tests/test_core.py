@@ -166,5 +166,28 @@ class CoreTests(unittest.TestCase):
             self.assertEqual(len(data), 1)
         finally:
             it_tools.DATA_PATH = old_path
+
+    def test_it_write_tool_is_not_retried(self):
+        calls = []
+
+        def flaky_create_ticket(query, request_id=None):
+            calls.append((query, request_id))
+            raise OSError('simulated write failure')
+
+        agent = Agent(
+            self.model,
+            Retriever(),
+            {'create_it_ticket': flaky_create_ticket},
+            SessionMemory(),
+            None,
+        )
+        response = agent.handle(
+            'write-failure-session',
+            '我的 VPN 无法连接，请提交IT工单',
+            request_id='req-write-failure',
+        )
+
+        self.assertEqual(response.handoff_reason, 'tool_failed')
+        self.assertEqual(len(calls), 1)
 if __name__=='__main__':unittest.main()
 

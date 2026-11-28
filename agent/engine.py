@@ -99,7 +99,8 @@ class Agent:
                 else:
                     return finish('请补充要查询的报销单号。', clarify=True)
             t['tool'] = decision.tool_name
-            for attempt in range(2):
+            max_attempts = 1 if decision.tool_name == 'create_it_ticket' else 2
+            for attempt in range(max_attempts):
                 if not step():
                     return transfer('max_steps_exceeded')
                 try:
