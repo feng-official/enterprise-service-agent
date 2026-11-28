@@ -94,6 +94,38 @@ class CoreTests(unittest.TestCase):
         finally:
             it_tools.DATA_PATH = old_path
 
+    def test_it_ticket_different_request_ids_create_new(self):
+        import it_tools
+
+        old_path = it_tools.DATA_PATH
+        it_tools.DATA_PATH = str(
+            Path(self.tmp.name) / 'different_request_ids.json'
+        )
+
+        try:
+            first = it_tools.create_it_ticket(
+                '我的 VPN 无法连接',
+                request_id='req-a',
+            )
+            second = it_tools.create_it_ticket(
+                '我的邮箱无法登录',
+                request_id='req-b',
+            )
+
+            self.assertNotEqual(
+                first['ticket_id'],
+                second['ticket_id'],
+            )
+
+            data = json.loads(
+                Path(it_tools.DATA_PATH).read_text(
+                    encoding='utf-8'
+                )
+            )
+            self.assertEqual(len(data), 2)
+        finally:
+            it_tools.DATA_PATH = old_path
+
     def test_agent_passes_request_id_to_it_tool(self):
         import it_tools
 
